@@ -1,15 +1,15 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { homeFeedNewsApi } from '@apis/Services/homeApiService';
+import { HomeFeedNewsParams } from '@apis/Types';
 import { Length, SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-// Async thunk for handling user login
 export const homeFeedNews = createAsyncThunk(
   `${SliceNames.homeFeedNews}/fetchNews`,
-  async (pageNum, { rejectWithValue }) => {
+  async (params: HomeFeedNewsParams, { rejectWithValue }) => {
     try {
-      const response = await homeFeedNewsApi(pageNum); // Pagination not implemented from pickleball side
+      const response = await homeFeedNewsApi(params);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_NEWS);
@@ -23,11 +23,19 @@ const newsSlice = createSlice({
   initialState: {
     newsData: null,
     loading: false,
+    currentPage: Length.length1,
+    onEndReached: false,
     error: null,
   },
   reducers: {
     setNewsData: (state, action) => {
       state.newsData = action.payload;
+    },
+    resetNewsData: state => {
+      state.newsData = null;
+      ((state.loading = false), (state.currentPage = Length.length1));
+      state.onEndReached = false;
+      state.error = null;
     },
   },
   extraReducers: builder => {
@@ -38,15 +46,14 @@ const newsSlice = createSlice({
       })
       .addCase(homeFeedNews.fulfilled, (state, action) => {
         state.loading = false;
-        if (action.payload.currentPage > Length.length1) {
-          let updatedNews = [
-            ...state?.newsData?.results,
-            ...action.payload.results,
-          ];
-          state.newsData = { ...action.payload, results: updatedNews };
+        if (action?.payload?.currentPage > Length.length1) {
+          state.newsData = [...state?.newsData, ...action?.payload?.response];
         } else {
-          state.newsData = { ...action.payload };
+          state.newsData = action?.payload?.response;
         }
+        state.currentPage = action?.payload?.currentPage + Length.length1;
+        state.error = null;
+        state.onEndReached = action?.payload?.onEndReached;
       })
       .addCase(homeFeedNews.rejected, (state, action) => {
         state.loading = false;
@@ -55,5 +62,5 @@ const newsSlice = createSlice({
   },
 });
 
-export const { setNewsData } = newsSlice.actions;
+export const { setNewsData, resetNewsData } = newsSlice.actions;
 export default newsSlice.reducer;

@@ -6,16 +6,23 @@ import {
   pickupUpcomingGameParams,
   UpcomingGameParams,
 } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
-import { EventsTourneyEndpointParams, HomeStateParams } from '@apis/Types';
+import {
+  EventsTourneyEndpointParams,
+  HomeStateParams,
+  HomeFeedNewsParams,
+} from '@apis/Types';
 import { SliderValues } from '@enums/ENUM';
 import { CountInt, DateFormat, UnitOfTime } from '@constants/common';
 import { AdvertiseParams } from '@redux/reducers/getAdvertiseSlice';
 import moment from 'moment';
 import { decodeBase64 } from '@utils/commonUtils';
 
-export const homeFeedNewsApi = async (pageNum: number) => {
+export const homeFeedNewsApi = async ({
+  pageNum = 1,
+  pageLimit = 10,
+}: HomeFeedNewsParams) => {
   try {
-    const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?use_camel_case=true&column=CONTENT_AREA_HOME_PAGE_COLUMN&sort_order=desc&sort_by=display_order,date_updated&order_by=desc&page_size=69&current_page=${pageNum}`;
+    const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?use_camel_case=true&column=CONTENT_AREA_HOME_PAGE_COLUMN&sort_order=desc&sort_by=display_order,date_updated&order_by=desc&page_size=${pageLimit}&current_page=${pageNum}`;
     const response = await getData(url);
     const newListArr: any[] = [];
     response?.results?.widgets?.forEach((item: any) => {
@@ -28,7 +35,11 @@ export const homeFeedNewsApi = async (pageNum: number) => {
     });
     const newsUrl = `${API_ENDPOINTS.HOME_FEED_NEWS_ARTICLES}?is_blog=all&use_camel_case=true&sort_order=desc&news_slugs=${newListArr?.join(',')}`;
     const newsResponse = await getData(newsUrl);
-    return newsResponse;
+    return {
+      response: newsResponse?.results?.newsArticles,
+      onEndReached: response?.results?.widgets?.length < pageLimit,
+      currentPage: response?.currentPage,
+    };
   } catch (errror) {
     return [];
   }
