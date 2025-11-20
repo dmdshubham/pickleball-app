@@ -422,7 +422,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
       keyboardVerticalOffset={isiOS ? 10 : 0}>
       <View style={styles.container}>
         <ScrollView
-          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ paddingBottom: Spacing.xxLarge3 }}
           onContentSizeChange={() => {
             scrollRef?.current?.scrollToEnd({ animated: true });
           }}
@@ -767,7 +767,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
               parentStyle={styles.parentStyle}
-              keyboardType={KeyboardType.NUMBER_PAD}
             />
             <Text
               style={{ marginTop: Spacing.small4 }}
@@ -790,7 +789,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   });
                 }
               }}
-              keyboardType={KeyboardType.NUMBER_PAD}
               placeholder={'Labels.addCourt.numberPlaceholder'}
               label={'Labels.addCourt.NumberOfOutdoorCourt'}
               containerStyle={styles.innerInputStyle}
