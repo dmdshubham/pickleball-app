@@ -50,7 +50,7 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
         <FlatList
           data={
             hostedGamesData && hostedGamesData?.data
-              ? hostedGamesData?.data
+              ? hostedGamesData?.data?.slice(0, 5)
               : []
           }
           horizontal={true}
