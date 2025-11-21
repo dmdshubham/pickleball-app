@@ -33,6 +33,8 @@ const PendingInvite = () => {
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+
   const onEndReachedInvitedList = useRef(false);
 
   const { state: resendStatus, loading: loadingResend } = useSelector(
@@ -54,8 +56,13 @@ const PendingInvite = () => {
   useEffect(() => {
     fetchPendingInvite(CountInt.count1, CountInt.count10);
   }, [resendStatus, deleteStatus]);
-
+  useEffect(() => {
+    if (invitedList) {
+      setIsProcessing(false);
+    }
+  }, [invitedList]);
   const handleResendInvite = (userId: string) => {
+    setIsProcessing(true);
     dispatch(resendInvite({ friend_user_id: userId }));
   };
 
@@ -122,6 +129,7 @@ const PendingInvite = () => {
                 setSelectedUserId(item.uuid);
                 setShowDeleteModal(true);
               }}
+              disabled={isProcessing}
             />
           )}
           ItemSeparatorComponent={() => <View style={styles.itemSeparator} />}

@@ -31,6 +31,7 @@ const RequestList = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [declineFriendId, setDeclineFriendId] = useState(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
   const onEndReachedRequestList = useRef(false);
 
   const { theme } = useTheme();
@@ -61,6 +62,7 @@ const RequestList = () => {
   useEffect(() => {
     if (requestList) {
       setFilteredData(requestList?.data);
+      setIsProcessing(false);
     }
   }, [requestList]);
 
@@ -78,6 +80,7 @@ const RequestList = () => {
   }, [searchText]);
 
   const confirmFriendRequest = (id?: string) => {
+    setIsProcessing(true);
     const params = {
       friend_user_id: id ?? declineFriendId,
       approve: id ? true : false,
@@ -144,6 +147,7 @@ const RequestList = () => {
               button2Title={'Buttons.DECLINE'}
               onPressButton1={() => confirmFriendRequest(item?.uuid)}
               onPressButton2={() => handleDeclineRequest(item?.uuid)}
+              disabled={isProcessing}
             />
           )}
           ListEmptyComponent={() => (
@@ -166,6 +170,7 @@ const RequestList = () => {
         <CommonAlertModal
           showBlurBackground
           isSheetVisible={isVisible}
+          setSheetVisible={() => setIsVisible(false)}
           onPressFilledButton={() => confirmFriendRequest()} // call start over api here with pool ids
           onPressTransparentButton={() => setIsVisible(false)}
           content={'Labels.myAccount.declineRequestMsg'}

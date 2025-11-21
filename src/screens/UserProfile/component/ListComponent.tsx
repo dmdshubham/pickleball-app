@@ -9,6 +9,7 @@ import TouchableOpacity from '@components/Touchable';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useState } from 'react';
 
 interface ListComponentProps {
   item: { name: string; imageUrl?: string; date: string; address: string };
@@ -16,6 +17,7 @@ interface ListComponentProps {
   button2Title: string;
   onPressButton1: () => void;
   onPressButton2: () => void;
+  disabled?: boolean;
 }
 
 const ListComponent = ({
@@ -24,6 +26,7 @@ const ListComponent = ({
   button2Title,
   onPressButton1,
   onPressButton2,
+  disabled = false,
 }: ListComponentProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -34,8 +37,8 @@ const ListComponent = ({
     });
   };
   return (
-    <TouchableOpacity onPress={openUserDetails} style={styles.container}>
-      <View style={styles.imageView}>
+    <View style={styles.container}>
+      <TouchableOpacity onPress={openUserDetails} style={styles.imageView}>
         {item?.profile_image ? (
           <Image
             source={{ uri: item.profile_image }}
@@ -49,18 +52,21 @@ const ListComponent = ({
             style={styles.userImageUrl}
           />
         )}
-      </View>
+      </TouchableOpacity>
       <View style={styles.marginLeft16}>
-        <Text
-          style={styles.textStyle}
-          content={`${item.first_name} ${item.last_name}`}
-        />
-        <Text style={styles.locStyle} content={extractAddress(item)} />
+        <TouchableOpacity onPress={openUserDetails}>
+          <Text
+            style={styles.textStyle}
+            content={`${item.first_name} ${item.last_name}`}
+          />
+          <Text style={styles.locStyle} content={extractAddress(item)} />
+        </TouchableOpacity>
         <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
           <Button
             title={button1Title}
             role={ButtonRole.primary}
             onPress={onPressButton1}
+            disabled={disabled}
             style={styles.btnStyle}
             titleStyle={[
               styles.textStyle,
@@ -71,6 +77,7 @@ const ListComponent = ({
             title={button2Title}
             role={ButtonRole.transparentContainerYellow}
             onPress={onPressButton2}
+            disabled={disabled}
             titleStyle={[
               styles.textStyle,
               theme.dark ? { color: Color.white } : { color: Color.black },
@@ -79,7 +86,7 @@ const ListComponent = ({
           />
         </View>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 export default ListComponent;
