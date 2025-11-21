@@ -32,7 +32,12 @@ const CustomeDropDown = ({
   const styles = createStyles(theme);
   const renderItem = (item: DropDownDataProps) => {
     return (
-      <View style={[styles.items, itemContainer, styles.separatorView]}>
+      <View
+        style={[
+          styles.items,
+          itemContainer,
+          item?._index === data?.length - 1 ? {} : styles.separatorView,
+        ]}>
         <Text content={item.label} style={styles.listTextStyle} />
         {value === item?.value && (
           <CheckCircle

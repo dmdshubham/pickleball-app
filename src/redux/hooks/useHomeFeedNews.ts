@@ -1,14 +1,37 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { homeFeedNews } from '@redux/reducers/newsSlice';
+import {
+  homeFeedNews,
+  setNewsData,
+  resetNewsData,
+} from '@redux/reducers/newsSlice';
+import { HomeFeedNewsParams } from '@apis/Types';
+import { AppDispatch } from '@redux/store';
 
 export const useHomeFeedNews = () => {
-  const dispatch = useDispatch();
-  const { loading, error, newsData } = useSelector(
+  const dispatch = useDispatch<AppDispatch>();
+  const { newsData, loading, currentPage, onEndReached, error } = useSelector(
     state => state.reducer.homeNews,
   );
-  const fetchHomeFeedNews = (pageNum: number) => {
-    dispatch(homeFeedNews(pageNum));
+  const fetchHomeFeedNews = (params: HomeFeedNewsParams) => {
+    dispatch(homeFeedNews(params));
   };
 
-  return { loading, error, newsData, fetchHomeFeedNews };
+  const updateNewsData = (list: any[]) => {
+    dispatch(setNewsData(list));
+  };
+
+  const clearNewsData = () => {
+    dispatch(resetNewsData());
+  };
+
+  return {
+    loading,
+    error,
+    newsData,
+    currentPage,
+    onEndReached,
+    fetchHomeFeedNews,
+    updateNewsData,
+    clearNewsData,
+  };
 };

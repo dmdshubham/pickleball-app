@@ -2,90 +2,165 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 import globalStyles from '@styles/globalStyles';
-import React, { useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import NewsList from '../NewsList';
+import React, { useEffect, useRef } from 'react';
+import { FlatList, Linking, View } from 'react-native';
 import NoDataComponent from '@components/NoDataComponent';
-import { NoNewsIcon } from '@assets/images';
-import { CountInt, Timeout } from '@constants/common';
+import { CountInt, PointValue } from '@constants/common';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ListItem from '../NewsList/ListItem/ListItem';
+import { alertBox, isValidUrl } from '@utils/commonUtils';
+import { Labels } from '@constants/labels';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { createStyles } from '../NewsList/styles';
+import { NoNewsIcon, PickleballCom } from '@assets/images';
+import PaginationFooter from '@components/PaginationFooter';
+import { openPickleballWebsite } from '@utils/authUtils';
+import { dealHeader } from '../DealsListing';
+import { HOME_FEED } from '@constants/screens';
 
 const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
-  const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
-  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
-  const [pageNum, setPageNum] = useState<number>(1);
+  const {
+    loading,
+    newsData,
+    currentPage,
+    onEndReached,
+    fetchHomeFeedNews,
+    clearNewsData,
+  } = useHomeFeedNews();
+  const onEndReachedCalledDuringMomentum = useRef(false);
   const { hasPermission } = useLocationPermission();
   const { theme } = useTheme();
   const EventTourneyStyles = createStylesEvent(theme);
+  const userProps = useUserTrackingProps();
+  const styles = createStyles(theme);
 
   useEffect(() => {
-    fetchHomeFeedNews(CountInt.count1);
-    setPageNum(CountInt.count1);
+    fetchHomeFeedNews({ pageNum: CountInt.count1 });
+    return () => {
+      console.log('clear news here');
+      clearNewsData();
+    };
   }, [hasPermission]);
 
   useEffect(() => {
     if (isRefreshing) {
-      fetchHomeFeedNews(CountInt.count1);
-      setPageNum(CountInt.count1);
+      fetchHomeFeedNews({ pageNum: CountInt.count1 });
     }
   }, [isRefreshing]);
 
-  const hasMoreDeals = () => {
-    return (
-      newsData?.current_page * newsData?.page_size < newsData?.total_records
-    );
-  };
-
   const _handleLoadMore = () => {
-    if (!isLoadingMore) {
-      if (hasMoreDeals()) {
-        setIsLoadingMore(true);
-        setPageNum(pageNum + 1);
-        fetchHomeFeedNews(pageNum + 1);
-        setTimeout(() => {
-          setIsLoadingMore(false);
-        }, Timeout.Timeout700);
-      }
+    if (
+      !loading &&
+      !onEndReached &&
+      !isRefreshing &&
+      hasPermission &&
+      newsData?.length > CountInt.count0
+    ) {
+      onEndReachedCalledDuringMomentum.current = true;
+      fetchHomeFeedNews({ pageNum: currentPage });
     }
   };
 
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  const openNewsDetails = (item: any) => {
+    const link = item.detailsUrl;
+    if (!link || !isValidUrl(link)) {
+      alertBox({
+        title: Labels.onboarding.Open_Email_Error,
+        message: Labels.homeFeed.newsError,
+      });
+      return;
+    }
+    Linking.openURL(link);
+    amplitudeTrackEvent(`${item} clicked`, userProps, {
+      screenName: HOME_FEED,
+    });
+  };
+
+  const isLargeView = (index: number) => {
+    return index % 2 === 0;
+  };
+
+  const renderNewsCardUi = ({ item, index }: { item: any; index: number }) => {
+    return (
+      <>
+        <ListItem
+          item={{
+            title: item?.title ?? '',
+            desc: item.description,
+            image: item.imageUrl,
+            date: item.publishDateDisplayed,
+            author: item.updatedByFullName,
+          }}
+          isLargeView={isLargeView(index)}
+          onNewsPress={() => openNewsDetails(item)}
+        />
+      </>
+    );
+  };
+
+  const newsHeader = () => {
+    return dealHeader({
+      listData: newsData ?? [],
+      openCentral: openPickleballWebsite,
+      icon: <PickleballCom />,
+      title: 'Labels.homeFeed.DealsHeader',
+      style: {
+        ...EventTourneyStyles.bottomSpace,
+        ...EventTourneyStyles.purpleColorLogo,
+        ...EventTourneyStyles.noSpaceNews,
+      },
+      titleStyle: EventTourneyStyles.bannerTitleStyle,
+    });
+  };
+
   return (
-    <View>
+    <View style={globalStyles.flex1}>
       <Header
         goBack={goBack}
         title={'Buttons.BACK'}
         titleStyle={EventTourneyStyles.headerTitle}
         containerStyle={EventTourneyStyles.headerContainer}
       />
-      <ScrollView
-        style={globalStyles.flexGrow}
-        showsVerticalScrollIndicator={false}>
-        <View style={globalStyles.flexGrow}>
-          {loading && !isRefreshing && !isLoadingMore ? (
+      <FlatList
+        data={newsData ?? []}
+        extraData={newsData ?? []}
+        renderItem={renderNewsCardUi}
+        keyExtractor={item => item?.uuid}
+        contentContainerStyle={styles.listContainer}
+        ListHeaderComponent={newsHeader}
+        onEndReached={_handleLoadMore}
+        onEndReachedThreshold={PointValue.point2}
+        ListEmptyComponent={() =>
+          isRefreshing || loading ? (
             <ActivityIndicatorComponent
               visible={true}
               style={globalStyles.indicatorOverlay}
             />
           ) : (
-            <>
-              {newsData?.results?.newsArticles?.length ? (
-                <NewsList
-                  newsData={newsData?.results?.newsArticles ?? []}
-                  handleLoadMore={_handleLoadMore}
-                />
-              ) : (
-                <NoDataComponent
-                  noDataIcon={<NoNewsIcon />}
-                  noDataText={'Labels.homeFeed.NoNews'}
-                />
-              )}
-            </>
-          )}
-        </View>
-      </ScrollView>
+            <NoDataComponent
+              noDataIcon={<NoNewsIcon />}
+              noDataText={'Labels.homeFeed.NoNews'}
+            />
+          )
+        }
+        initialNumToRender={10}
+        scrollEnabled={true}
+        onMomentumScrollBegin={resetMomentumFlag}
+        style={globalStyles.flex1}
+        ListFooterComponent={() =>
+          loading && newsData?.length > CountInt.count0 ? (
+            <PaginationFooter />
+          ) : null
+        }
+      />
     </View>
   );
 };

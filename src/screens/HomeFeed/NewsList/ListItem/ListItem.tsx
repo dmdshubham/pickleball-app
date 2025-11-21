@@ -12,7 +12,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
   const { theme } = useTheme();
-  const globalStyles =   commonStyles(theme);
+  const globalStyles = commonStyles(theme);
 
   const styles = createStyles(theme);
   return (
@@ -55,7 +55,7 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           <View style={globalStyles.dotSeperator} />
           <Text
             content={item.author ?? ''}
-            style={styles.statusText}
+            style={[styles.statusText, globalStyles.flex1]}
             numberOfLines={1}
           />
         </View>

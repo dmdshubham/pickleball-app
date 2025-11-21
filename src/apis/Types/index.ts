@@ -207,3 +207,8 @@ export interface ReplaceGameInviteParams {
   from_user_id: string;
   is_game_day_invite: boolean;
 }
+
+export interface HomeFeedNewsParams {
+  pageNum?: number;
+  pageLimit?: number;
+}
