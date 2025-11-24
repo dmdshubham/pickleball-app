@@ -39,7 +39,6 @@ import { isAndroid, isiOS } from '@constants/platform';
 import { Alert, AppState } from 'react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { getDeviceFingerprint } from '@utils/deepLinking';
-import { v4 as uuidv4 } from 'uuid';
 import { guestUser } from '@redux/reducers/authRoles';
 import { GAME_DETAILS } from '@constants/screens';
 import { BracketBuilderEnum, Status } from '@enums/ENUM';
@@ -75,8 +74,8 @@ const RootNavigator = () => {
   const wasHandledInBackground = useRef(false); // Shared ref
   const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
   const [badgeCount, setBadgeCount] = useState<number>(0);
-    const { handleDeepLink } = useDeepLinkHandler();
-  
+  const { handleDeepLink } = useDeepLinkHandler();
+
 
   const dispatch = useDispatch<AppDispatch>();
   const {
@@ -144,16 +143,14 @@ const RootNavigator = () => {
     try {
       let identifier = null;
       let endpoint = null;
-      const linkingToken = uuidv4();
       const fingerprint = await getDeviceFingerprint();
 
       if (isiOS) {
         identifier = fingerprint;
         endpoint = `v1/deep-link/fingerprint/${fingerprint}`;
       } else if (isAndroid) {
-          identifier = fingerprint;
-          endpoint = `v1/deep-link/token/${fingerprint}`;
-        
+        identifier = fingerprint;
+        endpoint = `v1/deep-link/token/${fingerprint}`;
       }
 
       if (identifier && endpoint) {
@@ -314,16 +311,16 @@ const RootNavigator = () => {
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
-      case AuthRoles.UNAUTH_USER:
-        return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
-      case AuthRoles.GUEST_USER:
-        return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
-      case AuthRoles.GUEST_TOKEN_USER:
-        return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
-      case AuthRoles.LOGGEDIN_USER:
-        return <RootStack.Screen name={APP} component={AppNavigator} />;
+      case AuthRoles?.UNAUTH_USER:
+        return <RootStack.Screen name={AUTH} component={AuthNavigator} />
+      case AuthRoles?.GUEST_USER:
+        return <RootStack.Screen name={GUEST} component={GuestNavigator} />
+      case AuthRoles?.GUEST_TOKEN_USER:
+        return <RootStack.Screen name={GUEST} component={GuestNavigator} />
+      case AuthRoles?.LOGGEDIN_USER:
+        return <RootStack.Screen name={APP} component={AppNavigator} />
       default:
-        return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
+        return <RootStack.Screen name={GUEST} component={GuestNavigator} />
     }
   };
 
