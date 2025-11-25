@@ -389,7 +389,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else if (!isDateFuture(selectedDate)) {
+    } else if (!isDateFuture(selectedDate) && !isEdit) {
       setLoading(false)
       return ShowGlobalToast(
         'Alert.validFutureDate',
@@ -397,7 +397,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else if (!isDateWithin3Months(selectedDate)) {
+    } else if (!isDateWithin3Months(selectedDate) && !isEdit) {
       setLoading(false)
       return ShowGlobalToast(
         'Alert.validFutureDate',
