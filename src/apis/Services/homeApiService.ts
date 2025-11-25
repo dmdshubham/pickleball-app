@@ -33,7 +33,7 @@ export const homeFeedNewsApi = async ({
         }
       });
     });
-    const newsUrl = `${API_ENDPOINTS.HOME_FEED_NEWS_ARTICLES}?is_blog=all&use_camel_case=true&sort_order=desc&news_slugs=${newListArr?.join(',')}`;
+    const newsUrl = `${API_ENDPOINTS.HOME_FEED_NEWS_ARTICLES}?is_active=true&is_blog=false&use_camel_case=true&order_by=desc&sort_by=date_created&news_slugs=${newListArr?.join(',')}`;
     const newsResponse = await getData(newsUrl);
     return {
       response: newsResponse?.results?.newsArticles,
