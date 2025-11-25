@@ -99,6 +99,19 @@ export const EventLeagueList = ({
             title={getLocationAccessTitle()}
           />
         </View>
+      ) : loading ? (
+        <View
+          style={[
+            EventTourneyStyles.container,
+            EventTourneyStyles.loaderContainer,
+          ]}>
+          <ActivityIndicatorComponent
+            visible
+            withModal={false}
+            style={EventTourneyStyles.loaderStyle}
+            color={theme.colors.loaderColor}
+          />
+        </View>
       ) : (
         <FlatList
           style={EventTourneyStyles.container}
@@ -133,20 +146,7 @@ export const EventLeagueList = ({
             })
           }
           ListEmptyComponent={
-            loading ? (
-              <View
-                style={[
-                  EventTourneyStyles.container,
-                  EventTourneyStyles.loaderContainer,
-                ]}>
-                <ActivityIndicatorComponent
-                  visible
-                  withModal={false}
-                  style={EventTourneyStyles.loaderStyle}
-                  color={theme.colors.loaderColor}
-                />
-              </View>
-            ) : selectedItem?.id === CountString.count2 ? (
+            selectedItem?.id === CountString.count2 ? (
               <NoEventsCard
                 title={Labels.eventsList.noLeaguesNearMe}
                 buttonText={Labels.eventsList.searchLeagues}

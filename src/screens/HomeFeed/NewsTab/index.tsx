@@ -96,8 +96,8 @@ const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
             title: item?.title ?? '',
             desc: item.description,
             image: item.imageUrl,
-            date: item.publishDateDisplayed,
-            author: item.updatedByFullName,
+            date: item.dateCreated,
+            author: item.authorFullName,
           }}
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}

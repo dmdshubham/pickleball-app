@@ -14,7 +14,13 @@ import { get } from 'lodash';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { goBack, navigate, pop, push, replace } from '@utils/navUtils';
+import {
+  goBack,
+  navigate,
+  navigationRef,
+  pop,
+  push,
+} from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -407,6 +413,9 @@ const GameDetails = () => {
         ? currentIndex + CountInt.count1
         : currentIndex - CountInt.count1;
     if (newIndex >= CountInt.count0 && newIndex < allGameDays.length) {
+      navigationRef.setParams({
+        gameDayId: allGameDays[newIndex].uuid,
+      });
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
@@ -881,7 +890,6 @@ const GameDetails = () => {
       </View>
     );
   };
-
   const pauseRecurringGameDay = useCallback(
     (uuid: string, stop_recurring: boolean) => {
       const apiParams = {

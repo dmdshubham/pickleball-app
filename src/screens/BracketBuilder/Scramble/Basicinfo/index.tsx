@@ -160,7 +160,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     useState<string>('');
   const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
     useState<string>('');
-  const { sendNewPickupGameDetails, loading, data } = useCreateNewPickupGame();
+  const { sendNewPickupGameDetails, loading, data, setLoading } = useCreateNewPickupGame();
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
@@ -382,6 +382,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     const totalSeconds = hour * 3600 + minute * 60;
 
     if (!isDateValid(selectedDate)) {
+      setLoading(false)
       return ShowGlobalToast(
         'Alert.invalidDate',
         ToastEnumType.error,
@@ -389,6 +390,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         ToastEnumType.modal,
       );
     } else if (!isDateFuture(selectedDate) && !isEdit) {
+      setLoading(false)
       return ShowGlobalToast(
         'Alert.validFutureDate',
         ToastEnumType.error,
@@ -396,6 +398,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         ToastEnumType.modal,
       );
     } else if (!isDateWithin3Months(selectedDate) && !isEdit) {
+      setLoading(false)
       return ShowGlobalToast(
         'Alert.validFutureDate',
         ToastEnumType.error,
@@ -407,6 +410,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       !location?.court_name &&
       customAddress?.length === CountInt.count0
     ) {
+      setLoading(false)
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
@@ -414,6 +418,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         ToastEnumType.modal,
       );
     } else if (maxPlayer === CountString.count0) {
+      setLoading(false)
       return ShowGlobalToast(
         'Alert.validMaxPlayer',
         ToastEnumType.error,
@@ -603,6 +608,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         }
       }
     }
+    setLoading(false)
   };
   const handleInvitePlayer = async () => {
     const params = { gameId: data?.data?.results?.pickup_game?.uuid };
@@ -652,15 +658,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   };
 
   const handleNoNowInvitePlayer = () => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: GAME_DETAILS,
-      params: {
-        gameId: data?.data?.results?.pickup_game?.uuid,
-        isOrganizer: true,
-        gameDayId: data?.data?.results?.pickup_game_days[0]?.uuid,
-        categoryId: data?.data?.results?.pickup_game?.category_id,
-      },
-    });
+    setTimeout(() => {
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: data?.data?.results?.pickup_game?.uuid,
+          isOrganizer: true,
+          gameDayId: data?.data?.results?.pickup_game_days[0]?.uuid,
+          categoryId: data?.data?.results?.pickup_game?.category_id,
+        },
+      });
+    }, Durations.High);
   };
   const onCancelPress = () => {
     if (routeFromName === Labels.exploreScreen.nearByGames) {
@@ -1067,6 +1075,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             role={checkNextButton()}
             onBackPress={onCancelPress}
             onNextPress={() => {
+              setLoading(true)
               if (isProcessing) {
                 return;
               }

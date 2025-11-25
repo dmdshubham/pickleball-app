@@ -25,7 +25,7 @@ const useCreateNewPickupGame = () => {
     return null;
   };
 
-  return { data, loading, error, sendNewPickupGameDetails };
+  return { data, loading, error, sendNewPickupGameDetails, setLoading };
 };
 
 export default useCreateNewPickupGame;
