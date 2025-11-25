@@ -14,13 +14,7 @@ import { get } from 'lodash';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import {
-  goBack,
-  navigate,
-  navigationRef,
-  pop,
-  push,
-} from '@utils/navUtils';
+import { goBack, navigate, navigationRef, pop, push } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -303,12 +297,30 @@ const GameDetails = () => {
     [dispatch],
   );
   const _handlePickupGameInfo = useCallback(
-    (game_id: string, isLoading: boolean) => {
+    (game_id: string, isLoading: boolean, isPauseGame?: boolean) => {
       setGameInfoLoading(isLoading);
       dispatch(pickupGameDetails(game_id))
         .then(gameResp => {
           if (gameResp.meta.requestStatus === Status.FULLFILLED) {
             setPickupGameDetailData(gameResp.payload);
+            if (isPauseGame) {
+              const remainingPastGameDays = gameResp.payload?.past_game_days
+                ? [...gameResp.payload?.past_game_days]?.reverse()
+                : [];
+              const remainingGameDays = pickupGameData
+                ? [
+                    ...remainingPastGameDays,
+                    ...gameResp.payload?.upcoming_game_days,
+                  ]
+                : [];
+              const lastItem =
+                remainingGameDays[remainingGameDays.length - CountInt.count1];
+              const lastUuid = lastItem?.uuid ?? null;
+              navigationRef.setParams({
+                gameDayId: lastUuid,
+              });
+              _handleSingleGameDayDetails(lastUuid, gameId, true);
+            }
           }
         })
         .finally(() => {
@@ -900,13 +912,17 @@ const GameDetails = () => {
       dispatch(pauseRecurringPickupGame(apiParams))
         .then(res => {
           if (res?.meta.requestStatus === Status.FULLFILLED) {
-            _handlePickupGameInfo(gameId, true);
-            _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, true);
+            if (stop_recurring) {
+              _handlePickupGameInfo(gameId, true, stop_recurring);
+            } else {
+              _handlePickupGameInfo(gameId, true);
+              _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, true);
+            }
           }
         })
         .finally(() => setIsLoading(false));
     },
-    [currentGameDay?.UUID, gameId],
+    [currentGameDay?.UUID, gameId, pickupGameData],
   );
   const cancelRecurringGameDay = useCallback(
     (pickupGameUuid: string, uuid: string, status: boolean) => {
@@ -1100,7 +1116,11 @@ const GameDetails = () => {
                       <Text
                         fontSize={FontSizes.fontSmall4}
                         fontFamily={Fonts.interRegular}
-                        content={'Labels.brackets.theGameIsCancelled'}
+                        content={
+                          isRepeatedGame
+                            ? 'Labels.brackets.theGameDayIsCancelled'
+                            : 'Labels.brackets.theGameIsCancelled'
+                        }
                         lineHeight={Spacing.large2}
                         color={Color.gameStatusRed}
                       />

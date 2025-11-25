@@ -1354,7 +1354,8 @@
       "addTier": "Add Tier +",
       "theGameIsCancelled": "The Game is canceled!",
       "pauseGameModalDescription": "Pausing you a recurring game will remove all future game days and organized play. To turn your game back on you can unpause this game at anytime.",
-      "theGameIsPaused": "The Game is Paused!"
+      "theGameIsPaused": "The Game is Paused!",
+      "theGameDayIsCancelled": "The Game day is canceled!"
     },
     "toast": {
       "success": "Success",
