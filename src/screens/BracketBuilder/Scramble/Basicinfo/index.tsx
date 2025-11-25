@@ -658,15 +658,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   };
 
   const handleNoNowInvitePlayer = () => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: GAME_DETAILS,
-      params: {
-        gameId: data?.data?.results?.pickup_game?.uuid,
-        isOrganizer: true,
-        gameDayId: data?.data?.results?.pickup_game_days[0]?.uuid,
-        categoryId: data?.data?.results?.pickup_game?.category_id,
-      },
-    });
+    setTimeout(() => {
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: data?.data?.results?.pickup_game?.uuid,
+          isOrganizer: true,
+          gameDayId: data?.data?.results?.pickup_game_days[0]?.uuid,
+          categoryId: data?.data?.results?.pickup_game?.category_id,
+        },
+      });
+    }, Durations.High);
   };
   const onCancelPress = () => {
     if (routeFromName === Labels.exploreScreen.nearByGames) {
