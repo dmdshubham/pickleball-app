@@ -510,6 +510,8 @@ const PickupCreatedGames = () => {
   const isGameOptInOrCreated =
     activeGameDayData?.Status === PickupGameStatusType.OptIn ||
     activeGameDayData?.Status === PickupGameStatusType.PoolsCreated;
+  const isRepeatedGame =
+    pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER ? false : true;
 
   const renderOtherIcon = () => {
     if (
@@ -712,7 +714,11 @@ const PickupCreatedGames = () => {
                 <Text
                   fontSize={FontSizes.fontSmall4}
                   fontFamily={Fonts.interRegular}
-                  content={'Labels.brackets.theGameIsCancelled'}
+                  content={
+                    isRepeatedGame
+                      ? 'Labels.brackets.theGameDayIsCancelled'
+                      : 'Labels.brackets.theGameIsCancelled'
+                  }
                   lineHeight={Spacing.large2}
                   color={Color.gameStatusRed}
                 />
