@@ -140,25 +140,26 @@ const GameItem: React.FC<GameItemProps> = ({
         ) : (
           <View style={styles.devider} />
         )}
-        {!locationString && !custom_address ?
-          <Text
-            numberOfLines={CountInt.count1}
-            content={
-              location_description
-                ? location_description
-                : 'Labels.brackets.noLocationEntered'
-            }
-            fontSize={FontSizes.fontSmall4}
-            fontStyle={
-              location_description ? FontStyles.normal : FontStyles.italic
-            }
-            fontFamily={
-              location_description ? Fonts.interRegular : Fonts.interItalic
-            }
-            style={{
-              transform: [{ skewX: location_description ? '0deg' : '-10deg' }],
-            }}
-          /> : null}
+
+        <Text
+          numberOfLines={CountInt.count1}
+          content={
+            location_description
+              ? location_description
+              : (locationString || custom_address) ? "" : 'Labels.brackets.noLocationEntered'
+          }
+          fontSize={FontSizes.fontSmall4}
+          fontStyle={
+            location_description ? FontStyles.normal : FontStyles.italic
+          }
+          fontFamily={
+            location_description ? Fonts.interRegular : Fonts.interItalic
+          }
+          style={{
+            transform: [{ skewX: location_description ? '0deg' : '-10deg' }],
+          }}
+        />
+
         <Text
           style={styles.info}
           content={locationString || custom_address || ''}
