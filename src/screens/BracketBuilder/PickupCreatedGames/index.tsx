@@ -33,7 +33,7 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import { DetailsIcon, PencilCircleIcon } from '@assets/images';
-import { goBack, navigate, pop, push } from '@utils/navUtils';
+import { goBack, navigate, navigationRef, pop, push } from '@utils/navUtils';
 import {
   getSingleGameDayDetails,
   setActiveMatchPoolIndex,
@@ -251,6 +251,9 @@ const PickupCreatedGames = () => {
         ? currentIndex + CountInt.count1
         : currentIndex - CountInt.count1;
     if (newIndex >= CountInt.count0 && newIndex < allGameDays.length) {
+      navigationRef.setParams({
+        gameDayId: allGameDays[newIndex].uuid,
+      });
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
