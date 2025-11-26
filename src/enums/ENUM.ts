@@ -590,6 +590,7 @@ export enum NotificationTypes {
   GAME_DELETE_NOTIFICATION = 7,
   GAME_REMINDER_NOTIFICATION = 8,
   MATCH_RESULT_UPDATE_NOTIFICATION = 9,
+  GAME_CANCELED_NOTIFICATION = 10,
 }
 export enum CourtType {
   PUBLIC = 'Public',
