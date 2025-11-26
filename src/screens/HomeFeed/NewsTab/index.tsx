@@ -70,15 +70,16 @@ const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
   };
 
   const openNewsDetails = (item: any) => {
-    const link = item.detailsUrl;
-    if (!link || !isValidUrl(link)) {
+    const link = item.slug;
+    const openLink = `https://pickleball.com/news/${link}`;
+    if (!openLink || !isValidUrl(openLink)) {
       alertBox({
         title: Labels.onboarding.Open_Email_Error,
         message: Labels.homeFeed.newsError,
       });
       return;
     }
-    Linking.openURL(link);
+    Linking.openURL(openLink);
     amplitudeTrackEvent(`${item} clicked`, userProps, {
       screenName: HOME_FEED,
     });
