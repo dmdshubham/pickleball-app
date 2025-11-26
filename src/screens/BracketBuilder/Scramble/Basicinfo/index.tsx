@@ -479,6 +479,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         setAlertModal(true);
       }, Durations.Intermidiate);
     } else {
+      setLoading(false)
       const editGameData = {
         uuid: gameId,
         name: eventName,
