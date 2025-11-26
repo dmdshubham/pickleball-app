@@ -9,6 +9,7 @@ import {
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import { CountInt, Spacing } from '@constants/common';
+import { useSchedule } from '@redux/hooks/useSchedule';
 
 export interface AnimatedToggleOptionProps {
   id: string | number;
@@ -28,6 +29,8 @@ const AnimatedToggleSwitch: React.FC<AnimatedToggleSwitchProps> = ({
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
+  const { loading } = useSchedule();
 
   const [containerWidth, setContainerWidth] = useState(CountInt.count0);
   const [optionWidth, setOptionWidth] = useState(CountInt.count0);
@@ -61,7 +64,10 @@ const AnimatedToggleSwitch: React.FC<AnimatedToggleSwitchProps> = ({
 
   return (
     <View style={styles.outerContainer}>
-      <View onLayout={handleLayout} style={styles.container}>
+      <View
+        onLayout={handleLayout}
+        style={[styles.container, { opacity: loading ? 0.6 : 1 }]}
+        pointerEvents={loading ? 'none' : 'auto'}>
         <Animated.View
           style={[
             styles.slider,
@@ -79,7 +85,9 @@ const AnimatedToggleSwitch: React.FC<AnimatedToggleSwitchProps> = ({
             <TouchableWithoutFeedback
               key={option.id}
               onPress={() =>
-                selectedId !== option.id ? onChange(option.id) : null
+                !loading && selectedId !== option.id
+                  ? onChange(option.id)
+                  : null
               }>
               <View style={[styles.option, { width: optionWidth }]}>
                 <Text

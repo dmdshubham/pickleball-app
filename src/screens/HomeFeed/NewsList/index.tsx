@@ -35,16 +35,17 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
-  const openNewsDetails = item => {
-    const link = item.detailsUrl;
-    if (!link || !isValidUrl(link)) {
+  const openNewsDetails = (item: any) => {
+    const link = item.slug;
+    const openLink = `https://pickleball.com/news/${link}`;
+    if (!openLink || !isValidUrl(openLink)) {
       alertBox({
         title: Labels.onboarding.Open_Email_Error,
         message: Labels.homeFeed.newsError,
       });
       return;
     }
-    Linking.openURL(link);
+    Linking.openURL(openLink);
     amplitudeTrackEvent(`${item} clicked`, userProps, {
       screenName: HOME_FEED,
     });
