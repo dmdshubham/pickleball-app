@@ -19,6 +19,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import globalStyles from '@styles/globalStyles';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
+import Config from 'react-native-config';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
@@ -37,7 +38,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
 
   const openNewsDetails = (item: any) => {
     const link = item.slug;
-    const openLink = `https://pickleball.com/news/${link}`;
+    const openLink = `${Config.OPEN_NEWS_DETAILS}${link}`;
     if (!openLink || !isValidUrl(openLink)) {
       alertBox({
         title: Labels.onboarding.Open_Email_Error,
