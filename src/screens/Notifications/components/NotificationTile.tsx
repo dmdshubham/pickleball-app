@@ -93,6 +93,7 @@ const NotificationTile = ({
         }
 
       case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
+      case NotificationTypes.GAME_CANCELED_NOTIFICATION:
         return <Ball />;
       default:
         return <DefaultUserImg />;
@@ -112,6 +113,7 @@ const NotificationTile = ({
       case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_NOTIFICATION:
+      case NotificationTypes.GAME_CANCELED_NOTIFICATION:
         return title;
 
       default:
@@ -148,6 +150,7 @@ const NotificationTile = ({
       case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
+      case NotificationTypes.GAME_CANCELED_NOTIFICATION:
         navigate(BRACKET_PICKUP_PICKLEBALL, {
           screen: GAME_DETAILS,
           params: {
