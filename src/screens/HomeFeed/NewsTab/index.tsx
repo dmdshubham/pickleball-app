@@ -21,6 +21,7 @@ import PaginationFooter from '@components/PaginationFooter';
 import { openPickleballWebsite } from '@utils/authUtils';
 import { dealHeader } from '../DealsListing';
 import { HOME_FEED } from '@constants/screens';
+import Config from 'react-native-config';
 
 const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
   const {
@@ -71,7 +72,7 @@ const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
 
   const openNewsDetails = (item: any) => {
     const link = item.slug;
-    const openLink = `https://pickleball.com/news/${link}`;
+    const openLink = `${Config.OPEN_NEWS_DETAILS}${link}`;
     if (!openLink || !isValidUrl(openLink)) {
       alertBox({
         title: Labels.onboarding.Open_Email_Error,
