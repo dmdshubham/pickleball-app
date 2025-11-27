@@ -17,6 +17,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   Length,
   ONLY_NUMBER_REGEX,
   Opacity,
@@ -422,7 +423,9 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
       keyboardVerticalOffset={isiOS ? 10 : 0}>
       <View style={styles.container}>
         <ScrollView
-          contentContainerStyle={{ paddingBottom: Spacing.xxLarge3 }}
+          contentContainerStyle={{
+            paddingBottom: isiOS ? Spacing.xxLarge3 : Height.height200,
+          }}
           onContentSizeChange={() => {
             scrollRef?.current?.scrollToEnd({ animated: true });
           }}
