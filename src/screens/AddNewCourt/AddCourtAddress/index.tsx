@@ -146,6 +146,7 @@ const AddCourtAddress = ({
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
           placeholder={t('Placeholders.SEARCH_ADDRESS')}
+          listViewDisplayed={false}
           onPress={(data, details = null) => {
             handleLocationSelect(details);
             onSelectLocation(details);
@@ -171,7 +172,6 @@ const AddCourtAddress = ({
           textInputProps={{
             allowFontScaling: false,
             placeholderTextColor: Color.dimGray,
-            value: inputText,
             onChangeText: text => {
               setInputText(text);
               if (inputText && text.length === Length.length0) {

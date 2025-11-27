@@ -463,6 +463,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                     ref={googlePlacesRef}
                     placeholder={t('Labels.addCourt.AddressPlaceholder')}
                     onPress={handleAddressSelect}
+                    listViewDisplayed={false}
                     query={query}
                     autoFocus={false}
                     fetchDetails={true}

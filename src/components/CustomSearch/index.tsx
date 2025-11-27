@@ -130,6 +130,7 @@ const CustomSearch = ({
         ref={googlePlacesRef}
         placeholder={t(placeholder)}
         listEmptyComponent={<EmptyComponent />}
+        listViewDisplayed={false}
         onNotFound={() => {
           setIsDropdownOpen && setIsDropdownOpen(false);
         }}
@@ -173,7 +174,7 @@ const CustomSearch = ({
         textInputProps={{
           placeholderTextColor: Color.dimGray,
           allowFontScaling: false,
-          value: inputText,
+          // value: inputText, Todo will check letter its use
           onChangeText: text => {
             if (previousTextRef.current !== text) {
               previousTextRef.current = text;
@@ -207,7 +208,7 @@ const CustomSearch = ({
           </Pressable>
         )}
         renderRightButton={() =>
-          inputText === '' ? (
+          !isFocused ? (
             <Pressable onPress={handleFilter} style={styles.marginRight10}>
               <LimeFilter
                 height={rw(IconSize.large4)}
