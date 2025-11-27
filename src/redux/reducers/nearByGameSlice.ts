@@ -22,7 +22,7 @@ const nearByGameSlice = createSlice({
   name: SliceNames.nearByGame,
   initialState: {
     data: [],
-    loading: true,
+    loading: false,
     isLoadingMore: false,
     error: null,
     page: 1,
@@ -32,7 +32,7 @@ const nearByGameSlice = createSlice({
     clearNearByGameState: state => {
       return {
         data: [],
-        loading: true,
+        loading: false,
         isLoadingMore: false,
         error: null,
         page: 1,
@@ -44,6 +44,7 @@ const nearByGameSlice = createSlice({
       state.page = 1;
       state.hasMore = true;
       state.error = null;
+      state.loading = false;
     },
   },
   extraReducers: builder => {
