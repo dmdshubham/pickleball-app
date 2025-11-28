@@ -52,6 +52,7 @@ const AddCourtAddress = ({
   const { t } = useTranslation();
   const [markerPosition, setMarkerPosition] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
+  const [isFlatListVisible, setIsFlatListVisible] = useState<boolean>(false);
 
   const { hasPermission } = useLocationPermission();
   const { theme } = useTheme();
@@ -146,8 +147,9 @@ const AddCourtAddress = ({
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
           placeholder={t('Placeholders.SEARCH_ADDRESS')}
-          listViewDisplayed={false}
+          // listViewDisplayed={false}
           onPress={(data, details = null) => {
+            setIsFlatListVisible(false);
             handleLocationSelect(details);
             onSelectLocation(details);
             setMarkerPosition({
@@ -180,7 +182,11 @@ const AddCourtAddress = ({
               }
             },
             clearButtonMode: ClearButtonMode.never,
-            onFocus: () => setIsFocused(true),
+
+            onFocus: () => {
+              setIsFlatListVisible(true);
+              setIsFocused(true);
+            },
             onBlur: () => setIsFocused(false),
           }}
           renderRightButton={() =>
@@ -207,7 +213,13 @@ const AddCourtAddress = ({
               },
             ],
             textInput: autosuggestStyle.textInput,
-            listView: autosuggestStyle.listView,
+            listView: [
+              autosuggestStyle.listView,
+              {
+                display: isFlatListVisible ? 'flex' : 'none',
+              },
+            ],
+
             description: autosuggestStyle.description,
             row: autosuggestStyle.row,
             poweredContainer: autosuggestStyle.poweredContainer,

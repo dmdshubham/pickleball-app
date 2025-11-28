@@ -108,6 +108,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const onDetailsChangeRef = useRef(onDetailsChange);
   const googlePlacesRef = useRef<any>(null);
+  const [isFlatListVisible, setIsFlatListVisible] = useState<boolean>(false);
+
   useEffect(() => {
     onDetailsChangeRef.current = onDetailsChange;
   }, [onDetailsChange]);
@@ -377,7 +379,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         setInputValue(streetAddress);
         const latitude = details?.geometry?.location?.lat;
         const longitude = details?.geometry?.location?.lng;
-
+        setIsFlatListVisible(false);
         onDetailsChange({
           ...courtDetails,
           street_address: streetAddress,
@@ -466,7 +468,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                     ref={googlePlacesRef}
                     placeholder={t('Labels.addCourt.AddressPlaceholder')}
                     onPress={handleAddressSelect}
-                    listViewDisplayed={false}
+                    // listViewDisplayed={false}
                     query={query}
                     autoFocus={false}
                     fetchDetails={true}
@@ -479,6 +481,9 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                       clearButtonMode: ClearButtonMode.never,
                       style: styles.searchInputStyle,
                       placeholderTextColor: Color.dimGray,
+                      onFocus: () => {
+                        setIsFlatListVisible(true);
+                      },
                     }}
                     renderRow={rowData => (
                       <Text

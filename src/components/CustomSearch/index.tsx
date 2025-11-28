@@ -46,6 +46,7 @@ const CustomSearch = ({
   const [location, setLocation] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
   const [hasSuggestions, setHasSuggestions] = useState(false);
+  const [isFlatListVisible, setIsFlatListVisible] = useState<boolean>(false);
 
   // Flag to track if text has actually changed
   const previousTextRef = useRef('');
@@ -130,12 +131,12 @@ const CustomSearch = ({
         ref={googlePlacesRef}
         placeholder={t(placeholder)}
         listEmptyComponent={<EmptyComponent />}
-        listViewDisplayed={false}
         onNotFound={() => {
           setIsDropdownOpen && setIsDropdownOpen(false);
         }}
         onPress={(data, details = null) => {
           if (details) {
+            setIsFlatListVisible(false);
             setIsLocationSelected(true);
             previousTextRef.current = '';
             isTextChangedRef.current = true; // Allow location change to clear search
@@ -188,6 +189,7 @@ const CustomSearch = ({
           },
           clearButtonMode: ClearButtonMode.never,
           onFocus: () => {
+            setIsFlatListVisible(true);
             setIsFocused(true);
             if (inputText.length > Length.length0) {
               setIsDropdownOpen && setIsDropdownOpen(true);
@@ -232,7 +234,13 @@ const CustomSearch = ({
             isFocused && { borderColor: theme.colors.focusBorderColor },
           ],
           textInput: styles.textInput,
-          listView: styles.listView,
+          listView: [
+            styles.listView,
+            {
+              display: isFlatListVisible ? 'flex' : 'none',
+            },
+          ],
+
           description: styles.description,
           row: styles.row,
           poweredContainer: styles.poweredContainer,
