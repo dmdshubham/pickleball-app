@@ -19,7 +19,7 @@ const App = () => {
   const changeAnimationStatus = (param: boolean) => {
     setAnimationComplete(param);
   };
-  // LogBox.ignoreAllLogs(); // Uncomment when neded
+  LogBox.ignoreAllLogs(); // Uncomment when neded
 
   const createNotificationChannel = async () => {
     if (isAndroid) {
